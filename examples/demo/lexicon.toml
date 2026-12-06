@@ -1,0 +1,36 @@
+# hcahps-lab comment lexicon. Edit the words; the tagger is plain matching.
+
+[polarity]
+positive = ["kind", "caring", "clean", "calm", "clear", "complete", "controlled", "friendly",
+  "gentle", "great", "helpful", "prompt", "quick", "quickly", "respectful", "tasty", "thank",
+  "thanks", "wonderful", "excellent", "fresh", "warm", "patient", "good", "grateful"]
+negative = ["awful", "bland", "cold", "confusing", "dismissive", "ignored", "late", "loud",
+  "noisy", "painful", "poor", "rude", "slow", "terrible", "unanswered", "unclear", "worst",
+  "waited", "rushed", "stale", "bad", "unhelpful", "forgot"]
+negators = ["not", "no", "never", "wasn't", "weren't", "didn't", "couldn't", "without"]
+
+[themes.noise_at_night]
+label = "Noise at night"
+keywords = ["noise", "noisy", "loud", "alarm", "alarms", "hallway", "could not sleep",
+  "couldn't sleep", "kept me awake", "woke me"]
+
+[themes.call_button_wait]
+label = "Wait for call button"
+keywords = ["call button", "call light", "buzzer", "pressed the button", "waited for help"]
+
+[themes.discharge_info]
+label = "Discharge information"
+keywords = ["discharge", "going home", "instructions", "paperwork", "follow-up", "left without"]
+
+[themes.pain]
+label = "Pain"
+keywords = ["pain", "painful", "hurt", "hurting", "medication for pain"]
+
+[themes.food]
+label = "Food"
+keywords = ["food", "meal", "meals", "breakfast", "lunch", "dinner", "tray"]
+
+[themes.staff_kindness]
+label = "Staff kindness"
+keywords = ["kind", "caring", "rude", "friendly", "respectful", "dismissive", "gentle",
+  "compassion"]

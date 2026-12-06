@@ -1,0 +1,137 @@
+hcahps-lab 0.1.0: Example survey policy (illustrative)
+Synthetic data. Modeled on HCAHPS-style composites: not the official survey, not the official CMS patient-mix or mode adjustment, not star ratings, and no vendor percentile benchmarks. Unit comparisons are exploratory.
+
+Returns read 2350, analysed 2328 (dropped: 6 duplicate, 5 unknown unit, 11 all blank). Findings 79 (43 error, 36 warning). Cells under n=30 are suppressed.
+
+Composites (top-box = mean of item top-box rates)
+  Nurse communication      71.9% top (70.0-73.7), n=2251
+  Doctor communication     67.8% top (65.9-69.7), n=2240
+  Staff responsiveness     56.8% top (53.7-59.9), n=996
+  Medicine information     50.7% top (48.2-53.2), n=1536
+  Pain management          59.1% top (56.6-61.6), n=1450
+  Room and quiet           53.6% top (51.6-55.7), n=2260
+  Discharge information    82.7% top (81.1-84.2), n=2253
+  Overall rating, 9 or 10  64.8% top (62.8-66.8), n=2262
+  Would definitely recommend 65.5% top (63.5-67.4), n=2255
+
+Items (top / middle / bottom)
+  q_nurse_courtesy       72.0 / 17.8 / 10.2  n=2261
+  q_nurse_listen         71.5 / 18.2 / 10.3  n=2252
+  q_nurse_explain        72.1 / 17.5 / 10.4  n=2251
+  q_doc_courtesy         67.9 / 18.8 / 13.3  n=2240
+  q_doc_listen           67.4 / 19.0 / 13.6  n=2258
+  q_doc_explain          68.2 / 18.8 / 13.0  n=2257
+  q_call_button_wait     56.7 / 22.3 / 21.0  n=1927
+  q_bathroom_wait        56.9 / 20.5 / 22.6  n=996
+  q_med_purpose          50.4 / 23.6 / 26.0  n=1565
+  q_med_effects          51.1 / 22.7 / 26.2  n=1536
+  q_pain_controlled      58.5 / 22.6 / 18.9  n=1458
+  q_pain_staff           59.7 / 21.3 / 19.0  n=1450
+  q_room_clean           64.4 / 20.2 / 15.4  n=2264
+  q_quiet_night          42.8 / 23.5 / 33.7  n=2260
+  q_discharge_plan       82.2 / 0.0 / 17.8  n=2254
+  q_discharge_symptoms   83.1 / 0.0 / 16.9  n=2253
+  q_overall              64.8 / 29.0 / 6.2  n=2262
+  q_recommend            65.5 / 15.5 / 19.0  n=2255
+
+By unit (top-box %, n)
+                    Nurse    Doctor     Staff  Medicine      Pain      Room Discharge   Overall Recommend      n
+  MS-A               72.8      69.0      51.8      52.1      64.1      58.8      83.1      63.5      67.0    476
+  MS-B               68.7      62.4      58.6      44.9      61.8      57.7      84.2      64.7      66.1    435
+  TELE               68.6      76.9      61.1      51.8      57.6      60.6      82.4      69.5      67.7    418
+  ORTHO              67.8      63.5      55.6      52.2      48.5      38.7      86.5      60.6      60.9    418
+  ICU                78.8      58.6      61.1      51.8      60.8      46.4      77.3      63.5      62.5    297
+  ONC                78.2      76.6      51.3      51.9      60.4      54.6      79.7      66.5      67.9    260
+  REHAB                 -         -         -         -         -         -         -         -         -     24
+
+By month (top-box %, n)
+                    Nurse    Doctor     Staff  Medicine      Pain      Room Discharge   Overall Recommend      n
+  2026-01            71.2      67.1      61.8      51.1      62.4      55.7      86.5      67.8      67.8    242
+  2026-02            69.9      70.6      49.3      47.6      54.7      52.5      80.9      61.0      63.7    252
+  2026-03            76.8      65.0      54.7      51.6      56.1      54.0      82.1      65.6      65.2    283
+  2026-04            73.8      68.4      64.3      51.6      64.3      51.4      84.0      68.1      65.9    258
+  2026-05            72.3      69.2      60.9      57.6      56.9      56.6      83.0      68.8      68.6    251
+  2026-06            68.8      64.5      57.0      52.1      59.8      51.6      81.0      65.6      62.7    261
+  2026-07            73.1      74.1      58.0      57.0      62.8      52.1      86.9      65.0      67.5    253
+  2026-08            72.7      64.6      52.6      48.8      56.9      55.2      81.6      62.0      66.3    275
+  2026-09            67.5      67.3      54.3      40.6      58.8      54.6      78.0      59.6      62.4    245
+
+By quarter (top-box %, n)
+                    Nurse    Doctor     Staff  Medicine      Pain      Room Discharge   Overall Recommend      n
+  2026-Q1            72.8      67.4      55.1      50.1      57.7      54.1      83.1      64.8      65.5    777
+  2026-Q2            71.6      67.4      60.8      53.7      60.4      53.1      82.7      67.5      65.7    770
+  2026-Q3            71.1      68.6      54.9      48.8      59.3      54.0      82.2      62.2      65.5    773
+
+By service line (top-box %, n)
+                    Nurse    Doctor     Staff  Medicine      Pain      Room Discharge   Overall Recommend      n
+  Cardiology         70.9      72.6      57.8      50.7      58.2      56.7      81.1      67.3      62.7    326
+  Medicine           71.6      65.9      57.9      50.7      60.4      56.2      82.8      64.8      67.0    846
+  Oncology           77.7      76.1      52.0      52.1      59.6      55.5      79.6      66.5      67.7    233
+  Orthopedics        69.4      64.4      57.3      52.7      49.5      39.5      87.3      64.2      62.3    324
+  Rehabilitation        -         -         -         -         -         -         -         -         -     24
+  Surgery            71.3      66.2      55.8      48.5      61.9      53.7      81.9      62.4      65.2    575
+
+By weekday (top-box %, n)
+                    Nurse    Doctor     Staff  Medicine      Pain      Room Discharge   Overall Recommend      n
+  Mon                69.8      71.5      56.7      48.4      57.6      55.1      83.5      62.9      64.3    354
+  Tue                71.1      66.7      53.1      48.1      54.4      54.8      81.2      62.3      65.3    319
+  Wed                73.1      66.8      58.5      51.2      64.5      53.7      82.6      68.1      65.3    316
+  Thu                73.5      68.7      61.4      52.7      59.9      53.4      83.3      66.4      69.6    341
+  Fri                73.4      70.6      56.5      52.8      64.7      52.4      80.7      66.0      69.0    330
+  Sat                71.4      65.0      56.6      54.3      55.6      54.5      87.1      62.8      62.4    325
+  Sun                70.9      64.9      55.7      48.6      57.4      52.0      80.2      65.3      63.0    335
+
+Unit comparisons (exploratory; BH q < 0.05 marked *)
+  * ICU    Nurse communication        +8.0 pts vs rest, q=0.0379 (n 286 vs 1963)
+  * TELE   Doctor communication       +11.1 pts vs rest, q=0.0005 (n 401 vs 1839)
+  * ICU    Doctor communication       -10.5 pts vs rest, q=0.0054 (n 282 vs 1958)
+  * ONC    Doctor communication       +9.9 pts vs rest, q=0.0154 (n 247 vs 1987)
+  * ORTHO  Pain management            -12.8 pts vs rest, q=0.0028 (n 254 vs 1196)
+  * TELE   Room and quiet             +8.5 pts vs rest, q=0.0154 (n 409 vs 1851)
+  * ORTHO  Room and quiet             -18.1 pts vs rest, q<0.0001 (n 398 vs 1858)
+
+P-chart signals (hospital and units)
+  ORTHO  Room and quiet             6 months below center (2026-04 to 2026-09)
+
+Key drivers (r with overall 9-10; performance = top-box %)
+  Nurse communication      r=0.464 perf=71.9 protect
+  Doctor communication     r=0.418 perf=67.8 protect
+  Pain management          r=0.396 perf=59.1 protect
+  Staff responsiveness     r=0.350 perf=56.8 fix first
+  Discharge information    r=0.328 perf=82.7 maintain
+  Room and quiet           r=0.308 perf=53.6 watch
+  Medicine information     r=0.252 perf=50.7 watch
+
+Comment themes (992 comments, 813 tagged)
+  Noise at night            173 (17.4%)  positive 22, negative 109, neutral 42
+  Wait for call button      133 (13.4%)  positive 54, negative 49, neutral 30
+  Discharge information     104 (10.5%)  positive 48, negative 28, neutral 28
+  Pain                      147 (14.8%)  positive 53, negative 56, neutral 38
+  Food                      171 (17.2%)  positive 111, negative 48, neutral 12
+  Staff kindness            223 (22.5%)  positive 140, negative 74, neutral 9
+
+Response rate by unit
+  MS-A   sent  1545 returns   479 rate 31.0%
+  MS-B   sent  1564 returns   438 rate 28.0%
+  TELE   sent  1232 returns   419 rate 34.0%
+  ORTHO  sent  1400 returns   420 rate 30.0%
+  ICU    sent  1359 returns   299 rate 22.0%
+  ONC    sent   703 returns   260 rate 37.0%
+  REHAB  sent    23 returns    24 rate -  (HC011)
+  Overall 29.7% (2315 of 7803, REHAB left out)
+
+Story: ORTHO Room and quiet fell from 50.8% (n=130) to 33.0% (n=264) top-box from 2026-04.
+  Noise at night comments: 13.0% before, 35.5% after.
+
+Data-quality rules
+  HC001 error      6  Duplicate survey id (later copy dropped)
+  HC002 error      9  Response outside the allowed scale (treated as missing)
+  HC003 error      5  Unknown unit (row dropped)
+  HC004 error      4  Return date before discharge date
+  HC005 warning    7  Return far after discharge (policy days)
+  HC006 error      8  Missing discharge date (left out of period tables)
+  HC007 error     10  Unreadable value (treated as missing)
+  HC008 warning   12  Skip pattern violation: follow-up answered when the gate says no
+  HC009 warning   11  All items blank (row dropped)
+  HC010 warning    6  Comment has a likely phone or email shape (redacted)
+  HC011 error      1  Sent count lower than returns

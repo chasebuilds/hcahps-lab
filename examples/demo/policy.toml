@@ -1,0 +1,17 @@
+# hcahps-lab policy. Illustrative values: set them to your own program's choices.
+name = "Example survey policy (illustrative)"
+# Cells with fewer responses than this are suppressed (the count is shown, the rate is not).
+min_n = 30
+# A return more than this many days after discharge is flagged (HC005).
+max_return_days = 42
+# Unit comparisons with a Benjamini-Hochberg q below this are marked. Exploratory only.
+fdr_q = 0.05
+# p-chart limits are the center line plus or minus this many sigma.
+sigma = 3.0
+# A run of this many consecutive months on one side of the center line is a signal.
+run_length = 6
+# Example comment snippets kept per theme, and the longest snippet.
+examples = 3
+snippet_chars = 90
+# Allowed unit codes. A return from any other unit is flagged (HC003) and dropped.
+units = ["MS-A", "MS-B", "TELE", "ORTHO", "ICU", "ONC", "REHAB"]
