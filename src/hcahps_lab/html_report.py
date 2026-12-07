@@ -10,7 +10,7 @@ from hcahps_lab import __version__
 from hcahps_lab._style import CSS as BASE_CSS
 from hcahps_lab.analysis import DIMENSIONS, Analysis, rule_counts
 from hcahps_lab.items import Measure
-from hcahps_lab.reports import NOTE, eq_text, p_text
+from hcahps_lab.reports import NOTE, eq_text, p_text, story_rate
 from hcahps_lab.rules import RULES
 from hcahps_lab.stats import median
 
@@ -105,7 +105,7 @@ def _tile(k: str, v: str, hi: bool = False) -> str:
 def _table(headers: list[str], rows: list[list[Any]], left: int = 1, ids: list[str] | None = None,
            table_id: str = "", raw: bool = False) -> str:
     """A table in a horizontal scroller; the first `left` columns are text, the rest numbers."""
-    head = "".join(f'<th class="{"" if i < left else "n"}">{_e(h)}</th>'
+    head = "".join(f'<th scope="col" class="{"" if i < left else "n"}">{_e(h)}</th>'
                    for i, h in enumerate(headers))
     body = ""
     for r, row in enumerate(rows):
@@ -248,6 +248,9 @@ def pchart_svg(ch: dict[str, Any], label: str) -> str:
         r = ch["runs"][0]
         notes.append(f'Signal: {r["length"]} months {r["side"]} the center line, '
                      f'{r["start"]} to {r["end"]}.')
+    beyond = [MONTHS[int(p["month"][5:]) - 1] for p in pts if p["signal"] == "limit"]
+    if beyond:
+        notes.append(f'Beyond a limit: {", ".join(beyond)}.')
     if gaps:
         notes.append(f'Not plotted, too few returns: {", ".join(gaps)}.')
     note = f'<p class="note">{" ".join(notes)}</p>' if notes else ""
@@ -349,15 +352,15 @@ def _story_block(an: Analysis) -> str:
         return (f'<div class="callout">{_e(s["unit"])} is below the rest of the hospital on '
                 f'{_e(s["label"])} ({s["diff"]:+.1f} points, q{eq_text(s["q"])}). No run signal.'
                 "</div>")
-    text = (f'{s["unit"]} {s["label"]} top-box fell from {s["pre"]["top"]:.1f}% '
-            f'(n={s["pre"]["n"]}) to {s["post"]["top"]:.1f}% (n={s["post"]["n"]}) from '
-            f'{s["start"]}, a run of {s["run_length"]} months below its center line.')
+    text = (f'{s["unit"]} {s["label"]} top-box fell from {story_rate(s["pre"])} to '
+            f'{story_rate(s["post"])} from {s["start"]}, a run of {s["run_length"]} months below '
+            "its center line.")
     if s.get("theme"):
         t = s["theme"]
         text += (f' {t["label"]} comments rose from {t["pre_share"]:.1f}% of that unit\'s '
                  f'comments to {t["post_share"]:.1f}%.')
-    items = "".join(f'<span class="sub">{_e(i["label"])}: {i["pre"]:.1f}% to {i["post"]:.1f}%'
-                    "</span><br>" for i in s["items"])
+    items = "".join(f'<span class="sub">{_e(i["label"])}: {_f(i["pre"], 1, "%")} to '
+                    f'{_f(i["post"], 1, "%")}</span><br>' for i in s["items"])
     chart = pchart_svg(an.trends[s["unit"]][s["measure"]], f'{s["unit"]}, {s["label"]}')
     return f'<div class="callout">{_e(text)}<br>{items}</div><div class="onechart">{chart}</div>'
 

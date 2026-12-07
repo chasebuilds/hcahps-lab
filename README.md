@@ -107,7 +107,7 @@ p-chart sigma and run length, and the example snippet settings.
 | importance | the correlation of each person's composite top-box score with an overall rating of 9 or 10 |
 | performance | the composite top-box rate. The driver quadrants cut at the medians: protect, fix first, maintain, watch |
 | theme | a comment matches when a lexicon keyword appears as a whole word; a comment can have several themes |
-| polarity | positive words minus negative words, with a negator in the two words before flipping the sign; above zero is positive, below is negative |
+| polarity | positive words minus negative words, with a negator in the two words before flipping the sign; above zero is positive, below is negative. A rough word count, not a validated sentiment model |
 | response rate | returns divided by sent for a unit; no rate when more were returned than sent. The overall rate leaves out a unit with no rate |
 
 A bad cell is set to missing and the rest of the row is kept. A duplicate survey id, an unknown
@@ -135,8 +135,9 @@ and service-line tables and is left out of the month, quarter and weekday tables
 This is a quality-improvement sketch built from general knowledge of how patient-experience
 surveys are summarized. It is modeled on HCAHPS-style composites, but it is not the official
 survey, not the official CMS patient-mix or mode adjustment, not star ratings, and has no vendor
-percentile benchmarks. Unit comparisons are exploratory. Do not use its numbers to report to any
-program or to rank real units.
+percentile benchmarks. No patient-mix or survey-mode adjustment is applied: every rate is the raw
+rate of the returns you load, so units with different patient mixes are not on a level field. Unit
+comparisons are exploratory. Do not use its numbers to report to any program or to rank real units.
 
 ## Development
 

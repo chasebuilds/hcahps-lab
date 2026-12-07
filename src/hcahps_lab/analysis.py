@@ -233,10 +233,11 @@ def drivers(rows: list[Survey], schema: Schema, policy: Policy) -> list[dict[str
         if m.kind != "composite":
             continue
         xs, ys = scores[m.id]
-        r = pearson(xs, ys)
         perf = measure_rate(rows, schema, m)
+        ok = perf.n >= policy.min_n and len(xs) >= policy.min_n
+        r = pearson(xs, ys) if ok else None
         out.append({"measure": m.id, "label": m.label, "r": None if r is None else round(r, 3),
-                    "pairs": len(xs), "performance": pct(perf.top), "n": perf.n,
+                    "pairs": len(xs), "performance": pct(perf.top) if ok else None, "n": perf.n,
                     "quadrant": ""})
     ok = [d for d in out if d["r"] is not None]
     if ok:
@@ -294,15 +295,20 @@ def find_story(an_comp: list[dict[str, Any]], trends: dict[str, dict[str, Any]],
     start = runs[0]["start"]
     pre = [r for r in mine if (k := month_key(r)) and k < start]
     post = [r for r in mine if (k := month_key(r)) and k >= start]
+    def top_or_none(rate: Rate) -> float | None:
+        return pct(rate.top) if rate.n >= policy.min_n else None
+
     a, b = measure_rate(pre, schema, m), measure_rate(post, schema, m)
     story.update(start=start, run_length=runs[0]["length"],
-                 pre={"n": a.n, "top": pct(a.top)}, post={"n": b.n, "top": pct(b.top)},
+                 pre={"n": a.n, "top": top_or_none(a)}, post={"n": b.n, "top": top_or_none(b)},
                  items=[{"item": i, "label": schema.item(i).label,
-                         "pre": pct(item_rate(pre, schema, i).top),
-                         "post": pct(item_rate(post, schema, i).top)} for i in m.items])
+                         "pre": top_or_none(item_rate(pre, schema, i)),
+                         "post": top_or_none(item_rate(post, schema, i))} for i in m.items])
     pre_c = analyze_comments(pre, themes, 0, 10)
     post_c = analyze_comments(post, themes, 0, 10)
     best_theme = None
+    if min(pre_c["comments"], post_c["comments"]) < policy.min_n:
+        return story
     for tp, tq in zip(pre_c["themes"], post_c["themes"], strict=True):
         sp = tp["n"] / pre_c["comments"] if pre_c["comments"] else 0.0
         sq = tq["n"] / post_c["comments"] if post_c["comments"] else 0.0

@@ -485,6 +485,34 @@ def test_story_on_a_planted_drop(tmp_path):
     assert {i["item"] for i in s["items"]} == {"q_room_clean", "q_quiet_night"}
 
 
+def test_story_suppresses_a_before_side_under_min_n(tmp_path):
+    data = []
+    for u in ("MS-A", "ICU", "TELE"):
+        for m in range(1, 10):
+            size = 20 if (u, m) == ("ICU", 1) else 200 if u == "ICU" and m >= 8 else 40
+            for i in range(size):
+                q = "4" if i < 0.6 * size else "1"
+                if u == "ICU" and 2 <= m <= 7:
+                    q = "4" if i < 6 else "1"
+                data.append(row(survey_id=f"{u}{m}-{i}", unit=u,
+                                discharge_date=f"2026-{m:02d}-10", return_date="2026-10-20",
+                                q_quiet_night=q, q_room_clean=q))
+    from hcahps_lab.html_report import to_html
+    from hcahps_lab.reports import to_text
+
+    an = run(tmp_path, data)
+    s = an.story
+    assert "n=20 (suppressed)" in to_text(an) and "n=20 (suppressed)" in to_html(an)
+    assert s["unit"] == "ICU" and s["start"] == "2026-02"
+    assert s["pre"] == {"n": 20, "top": None} and s["post"]["top"] is not None
+    assert all(i["pre"] is None for i in s["items"])
+
+
+def test_driver_under_min_n_has_no_r_or_performance(tmp_path):
+    an = run(tmp_path, driver_rows(), replace(POLICY, min_n=500))
+    assert all(d["r"] is None and d["performance"] is None for d in an.drivers)
+
+
 def test_pchart_point_on_the_center_line_does_not_break_a_run(tmp_path):
     from hcahps_lab.analysis import _runs
 

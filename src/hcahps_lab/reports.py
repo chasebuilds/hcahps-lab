@@ -32,6 +32,13 @@ def cell_text(c: dict[str, Any]) -> str:
         f"{c['top']:.1f}% top ({c['lo']:.1f}-{c['hi']:.1f}), n={c['n']}")
 
 
+def story_rate(side: dict[str, Any]) -> str:
+    """One side of the story's before/after, with no rate when it is under the minimum n."""
+    if side["top"] is None:
+        return f"n={side['n']} (suppressed)"
+    return f"{side['top']:.1f}% (n={side['n']})"
+
+
 def _f3(v: float | None) -> str:
     return "-" if v is None else f"{v:.3f}"
 
@@ -79,7 +86,8 @@ def to_text(an: Analysis) -> str:
                     out.append(f"  {scope:<6} {label[mid]:<26} {p['month']} beyond a limit")
     out += ["", "Key drivers (r with overall 9-10; performance = top-box %)"]
     for d in an.drivers:
-        out.append(f"  {d['label']:<24} r={_f3(d['r'])} perf={d['performance']:.1f} "
+        perf = "-" if d["performance"] is None else f"{d['performance']:.1f}"
+        out.append(f"  {d['label']:<24} r={_f3(d['r'])} perf={perf} "
                    f"{d['quadrant'] or '-'}")
     cm = an.comments
     out += ["", f"Comment themes ({cm['comments']} comments, {cm['tagged']} tagged)"]
@@ -98,9 +106,8 @@ def to_text(an: Analysis) -> str:
             out.append(f"  Overall {tot['rate']:.1f}% ({tot['returns']} of {tot['sent']}{left})")
     s = an.story
     if s and s["start"]:
-        out += ["", f"Story: {s['unit']} {s['label']} fell from {s['pre']['top']:.1f}% "
-                f"(n={s['pre']['n']}) to {s['post']['top']:.1f}% (n={s['post']['n']}) top-box "
-                f"from {s['start']}."]
+        out += ["", f"Story: {s['unit']} {s['label']} fell from {story_rate(s['pre'])} to "
+                f"{story_rate(s['post'])} top-box from {s['start']}."]
         if s.get("theme"):
             th = s["theme"]
             out.append(f"  {th['label']} comments: {th['pre_share']:.1f}% before, "

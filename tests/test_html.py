@@ -245,6 +245,19 @@ def test_pchart_svg_marks_signal_points():
     assert "Signal: 6 months below the center line" in svg
 
 
+def test_pchart_names_limit_months_in_text_not_only_colour():
+    pts = [{"month": f"2026-0{m}", "n": 100, "p": 50.0, "suppressed": False, "ucl": 60.0,
+            "lcl": 40.0, "signal": ""} for m in range(1, 5)]
+    pts[2].update(p=70.0, signal="limit")
+    svg = pchart_svg({"center": 50.0, "points": pts, "runs": []}, "x")
+    assert 'class="dot late"' in svg and "Beyond a limit: Mar." in svg
+
+
+def test_table_headers_have_column_scope():
+    heads = re.findall(r"<th[ >][^>]*", HTML)
+    assert heads and all('scope="col"' in h for h in heads)
+
+
 def test_pchart_month_labels():
     svg = pchart_svg(AN.trends["ALL"]["nurse_communication"], "x")
     for m in MONTHS[:9]:
